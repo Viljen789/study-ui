@@ -13,7 +13,7 @@ import { Button } from "./primitives";
 import type { Tone } from "./primitives";
 
 const cx = (...values: Array<string | false | null | undefined>) => values.filter(Boolean).join(" ");
-type MotionElement = "div" | "section" | "article" | "aside" | "span" | "ul" | "ol" | "li";
+type MotionElement = "div" | "main" | "header" | "footer" | "nav" | "section" | "article" | "aside" | "span" | "ul" | "ol" | "li";
 
 export function usePrefersReducedMotion() {
   const [reduced, setReduced] = useState(false);
