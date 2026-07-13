@@ -1,0 +1,149 @@
+:root {
+  color-scheme: light;
+
+  /* Raw HSL channels keep utility-framework alpha modifiers available. */
+  --sui-bg-app: 40 29% 98%;
+  --sui-bg-sunken: 36 22% 95%;
+  --sui-bg-sidebar: 40 24% 97%;
+  --sui-surface-1: 0 0% 100%;
+  --sui-surface-2: 36 25% 97%;
+  --sui-surface-3: 36 22% 94%;
+  --sui-surface-input: 36 25% 97%;
+  --sui-surface-hover: 36 25% 95%;
+  --sui-border: 36 16% 88%;
+  --sui-border-strong: 36 12% 72%;
+  --sui-border-subtle: 36 16% 92%;
+  --sui-text-primary: 30 10% 11%;
+  --sui-text-secondary: 32 8% 36%;
+  --sui-text-muted: 34 7% 48%;
+  --sui-text-dim: 34 7% 62%;
+  --sui-brand: 245 72% 56%;
+  --sui-brand-ink: 245 70% 43%;
+  --sui-review: 32 84% 42%;
+  --sui-review-ink: 32 90% 34%;
+  --sui-success: 151 55% 34%;
+  --sui-warning: 38 85% 42%;
+  --sui-error: 2 68% 48%;
+  --sui-info: 205 72% 43%;
+
+  --sui-color-bg-app: hsl(var(--sui-bg-app));
+  --sui-color-bg-sunken: hsl(var(--sui-bg-sunken));
+  --sui-color-bg-sidebar: hsl(var(--sui-bg-sidebar));
+  --sui-color-surface-1: hsl(var(--sui-surface-1));
+  --sui-color-surface-2: hsl(var(--sui-surface-2));
+  --sui-color-surface-3: hsl(var(--sui-surface-3));
+  --sui-color-surface-input: hsl(var(--sui-surface-input));
+  --sui-color-surface-hover: hsl(var(--sui-surface-hover));
+  --sui-color-border: hsl(var(--sui-border));
+  --sui-color-border-strong: hsl(var(--sui-border-strong));
+  --sui-color-border-subtle: hsl(var(--sui-border-subtle));
+  --sui-color-text-primary: hsl(var(--sui-text-primary));
+  --sui-color-text-secondary: hsl(var(--sui-text-secondary));
+  --sui-color-text-muted: hsl(var(--sui-text-muted));
+  --sui-color-text-dim: hsl(var(--sui-text-dim));
+  --sui-color-brand: hsl(var(--sui-brand));
+  --sui-color-brand-ink: hsl(var(--sui-brand-ink));
+  --sui-color-review: hsl(var(--sui-review));
+  --sui-color-review-ink: hsl(var(--sui-review-ink));
+  --sui-color-success: hsl(var(--sui-success));
+  --sui-color-warning: hsl(var(--sui-warning));
+  --sui-color-error: hsl(var(--sui-error));
+  --sui-color-info: hsl(var(--sui-info));
+  --sui-color-on-accent: hsl(0 0% 100%);
+  --sui-brand-wash: hsl(var(--sui-brand) / 0.1);
+  --sui-review-wash: hsl(var(--sui-review) / 0.1);
+  --sui-success-wash: hsl(var(--sui-success) / 0.1);
+  --sui-error-wash: hsl(var(--sui-error) / 0.1);
+
+  --sui-font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --sui-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --sui-font-mono: "JetBrains Mono", "Roboto Mono", ui-monospace, monospace;
+  --sui-font-display-xl: clamp(2.25rem, 1.5rem + 3.3vw, 3.5rem);
+  --sui-font-display-lg: clamp(1.875rem, 1.4rem + 2vw, 2.5rem);
+  --sui-font-heading-lg: 1.75rem;
+  --sui-font-heading-md: 1.375rem;
+  --sui-font-heading-sm: 1.125rem;
+  --sui-font-body-lg: 1.0625rem;
+  --sui-font-body: 0.9375rem;
+  --sui-font-label: 0.8125rem;
+  --sui-font-caption: 0.6875rem;
+  --sui-leading-display: 1.02;
+  --sui-leading-heading: 1.18;
+  --sui-leading-body: 1.65;
+  --sui-tracking-display: -0.01em;
+  --sui-tracking-heading: -0.015em;
+  --sui-tracking-label: 0.04em;
+  --sui-tracking-caps: 0.12em;
+
+  --sui-space-2xs: 0.125rem;
+  --sui-space-xs: 0.25rem;
+  --sui-space-sm: 0.5rem;
+  --sui-space-md: 0.875rem;
+  --sui-space-lg: 1.25rem;
+  --sui-space-xl: 1.75rem;
+  --sui-space-2xl: 2.75rem;
+  --sui-space-3xl: 4.5rem;
+
+  --sui-radius-sm: 0.375rem;
+  --sui-radius-md: 0.625rem;
+  --sui-radius-lg: 0.875rem;
+  --sui-radius-xl: 1.25rem;
+  --sui-radius-pill: 999px;
+
+  --sui-shadow-color: 30 20% 10%;
+  --sui-shadow-1: 0 1px 2px hsl(var(--sui-shadow-color) / 0.06);
+  --sui-shadow-2: 0 2px 4px hsl(var(--sui-shadow-color) / 0.06), 0 10px 28px hsl(var(--sui-shadow-color) / 0.08);
+  --sui-shadow-3: 0 8px 18px hsl(var(--sui-shadow-color) / 0.08), 0 28px 64px hsl(var(--sui-shadow-color) / 0.12);
+  --sui-shadow-focus: 0 0 0 3px hsl(var(--sui-brand) / 0.3);
+  --sui-shadow-lamp: 0 24px 80px -36px hsl(var(--sui-brand) / 0.22);
+
+  --sui-ease-quiet: cubic-bezier(0.22, 1, 0.36, 1);
+  --sui-ease-step: cubic-bezier(0.16, 1, 0.3, 1);
+  --sui-duration-instant: 120ms;
+  --sui-duration-step: 320ms;
+  --sui-duration-merge: 560ms;
+  --sui-transition: var(--sui-duration-instant) var(--sui-ease-quiet);
+  --sui-touch-target: 2.75rem;
+  --sui-page-max: 80rem;
+  --sui-reading-max: 46rem;
+  --sui-z-nav: 20;
+  --sui-z-overlay: 50;
+  --sui-z-toast: 60;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --sui-bg-app: 36 12% 9%;
+  --sui-bg-sunken: 36 12% 7%;
+  --sui-bg-sidebar: 36 12% 11%;
+  --sui-surface-1: 36 11% 12%;
+  --sui-surface-2: 36 11% 14%;
+  --sui-surface-3: 36 11% 16%;
+  --sui-surface-input: 36 11% 13%;
+  --sui-surface-hover: 36 11% 15%;
+  --sui-border: 36 8% 22%;
+  --sui-border-strong: 36 8% 34%;
+  --sui-border-subtle: 36 8% 18%;
+  --sui-text-primary: 38 24% 92%;
+  --sui-text-secondary: 36 14% 74%;
+  --sui-text-muted: 36 10% 60%;
+  --sui-text-dim: 36 10% 48%;
+  --sui-brand: 245 72% 68%;
+  --sui-brand-ink: 245 72% 80%;
+  --sui-review: 32 90% 58%;
+  --sui-review-ink: 32 90% 70%;
+  --sui-success: 151 58% 56%;
+  --sui-warning: 38 92% 60%;
+  --sui-error: 2 78% 66%;
+  --sui-info: 196 85% 64%;
+  --sui-color-on-accent: hsl(245 40% 8%);
+  --sui-shadow-color: 240 50% 2%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --sui-duration-instant: 0ms;
+    --sui-duration-step: 0ms;
+    --sui-duration-merge: 0ms;
+  }
+}
