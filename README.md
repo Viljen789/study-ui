@@ -3,7 +3,7 @@
 Shared visual foundations for Tutor and AlgDatViz: warm paper themes, editorial typography, semantic study tones, and accessible React primitives.
 
 ```sh
-npm install github:Viljen789/study-ui#v0.2.0
+npm install github:Viljen789/study-ui#v0.2.1
 ```
 
 ```tsx
