@@ -89,12 +89,26 @@ export function Card({ interactive, padded = true, accent, className, style, ...
   );
 }
 
-export function Badge({ children, tone = "neutral", className, ...rest }: HTMLAttributes<HTMLSpanElement> & { tone?: Tone }) {
-  return <span className={cx("sui-badge", `sui-tone--${tone}`, className)} {...rest}>{children}</span>;
+export function Badge({ children, tone = "neutral", variant = "status", className, ...rest }: HTMLAttributes<HTMLSpanElement> & { tone?: Tone; variant?: "status" | "tag" | "count" }) {
+  return <span className={cx("sui-badge", `sui-badge--${variant}`, `sui-tone--${tone}`, className)} {...rest}>{children}</span>;
 }
 
-export function Eyebrow({ children, tone = "neutral", as = "span", className, ...rest }: HTMLAttributes<HTMLElement> & { tone?: Tone; as?: "span" | "p" | "div" }) {
-  return createElement(as, { ...rest, className: cx("sui-eyebrow", `sui-tone--${tone}`, className) }, children);
+export function Eyebrow({ children, tone = "neutral", as = "span", casing = "caps", className, ...rest }: HTMLAttributes<HTMLElement> & { tone?: Tone; as?: "span" | "p" | "div"; casing?: "sentence" | "caps" }) {
+  return createElement(as, { ...rest, className: cx("sui-eyebrow", `sui-eyebrow--${casing}`, `sui-tone--${tone}`, className) }, children);
+}
+
+export function MetricGroup({ children, className, ...rest }: HTMLAttributes<HTMLDListElement>) {
+  return <dl className={cx("sui-metrics", className)} {...rest}>{children}</dl>;
+}
+
+export function Metric({ label, value, suffix, detail, tone = "neutral", className, ...rest }: HTMLAttributes<HTMLDivElement> & { label: ReactNode; value: ReactNode; suffix?: ReactNode; detail?: ReactNode; tone?: Tone }) {
+  return (
+    <div className={cx("sui-metric", `sui-tone--${tone}`, className)} {...rest}>
+      <dt className="sui-metric__label">{label}</dt>
+      <dd className="sui-metric__reading"><span className="sui-metric__value">{value}</span>{suffix && <span className="sui-metric__suffix">{suffix}</span>}</dd>
+      {detail && <dd className="sui-metric__detail">{detail}</dd>}
+    </div>
+  );
 }
 
 export type FieldProps = InputHTMLAttributes<HTMLInputElement> & {

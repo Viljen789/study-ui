@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { Button, Field, Sheet, Tabs, ThemeToggle } from "./primitives";
+import { Badge, Button, Eyebrow, Field, Metric, MetricGroup, Sheet, Tabs, ThemeToggle } from "./primitives";
 
 describe("Button", () => {
   it("blocks interaction and exposes busy state while loading", async () => {
@@ -56,5 +56,21 @@ describe("ThemeToggle", () => {
     render(<ThemeToggle theme="light" onChange={onChange} />);
     await user.click(screen.getByRole("switch"));
     expect(onChange).toHaveBeenCalledWith("dark");
+  });
+});
+
+describe("metadata and metrics", () => {
+  it("renders semantic metrics without requiring card containers", () => {
+    render(<MetricGroup aria-label="Study context"><Metric label="Mastered" value="7" suffix="of 12" detail="Two this week" /></MetricGroup>);
+    const group = screen.getByLabelText("Study context");
+    expect(group.tagName).toBe("DL");
+    expect(screen.getByText("Mastered").tagName).toBe("DT");
+    expect(screen.getByText("7").closest("dd")).toHaveTextContent("7of 12");
+  });
+
+  it("supports quieter sentence metadata and tabular counts", () => {
+    render(<><Eyebrow casing="sentence">In perspective</Eyebrow><Badge variant="count">12</Badge></>);
+    expect(screen.getByText("In perspective")).toHaveClass("sui-eyebrow--sentence");
+    expect(screen.getByText("12")).toHaveClass("sui-badge--count");
   });
 });

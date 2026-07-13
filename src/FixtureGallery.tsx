@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Badge, Button, Card, EmptyState, Eyebrow, Field, ProgressBar, ProgressRing, Sheet, Skeleton, Tabs, ThemeToggle } from "./primitives";
+import { Badge, Button, Card, EmptyState, Eyebrow, Field, Metric, MetricGroup, ProgressBar, ProgressRing, Sheet, Skeleton, Tabs, ThemeToggle } from "./primitives";
 import { AnimatedNumber, CompletionMark, Reveal, SpotlightSurface, Stepper } from "./motion";
 
 /** Development fixture covering every primitive and its important visual states. */
@@ -15,6 +15,7 @@ export function FixtureGallery() {
           <ThemeToggle theme={theme} onChange={setTheme} />
         </header>
         <Card><div style={{ display: "flex", flexWrap: "wrap", gap: ".75rem" }}><Button variant="primary">Begin session</Button><Button>Secondary</Button><Button variant="ghost">Quiet action</Button><Button variant="danger">Delete</Button><Button loading>Loading</Button><Button disabled>Disabled</Button></div></Card>
+        <MetricGroup aria-label="Study context"><Metric label="Current streak" value="4" suffix="days" detail="Positive context, never a warning" /><Metric label="Last 7 days" value="17" suffix="answers" /><Metric label="Mastered" value="7" suffix="of 12" /></MetricGroup>
         <Reveal><Card><div style={{ display: "flex", flexWrap: "wrap", gap: ".5rem" }}><Badge tone="brand">Learn</Badge><Badge tone="review">Review</Badge><Badge tone="success">Complete</Badge><Badge>New</Badge></div><div style={{ marginTop: "1.25rem", display: "flex", alignItems: "center", gap: "1rem" }}><ProgressRing value={practice} max={5}>{practice >= 5 ? <CompletionMark complete size={42} /> : <span><AnimatedNumber value={practice} />/5</span>}</ProgressRing><Button onClick={() => setPractice((value) => value + 1)}>Record activity</Button></div></Card></Reveal>
         <SpotlightSurface style={{ borderRadius: "var(--sui-radius-xl)" }}><Card><Eyebrow tone="brand">Recommended next</Eyebrow><h2 style={{ margin: ".5rem 0" }}>Review your weakest concept</h2><p style={{ color: "var(--sui-color-text-secondary)" }}>The spotlight follows intent without becoming ambient decoration.</p></Card></SpotlightSurface>
         <Card><Stepper steps={[{ id: "import", label: "Import", description: "Bring in your course material.", content: <p>Select a vault, PDF, or repository.</p> }, { id: "pace", label: "Choose pace", description: "Set a sustainable daily target.", content: <Field label="Daily target" type="number" defaultValue="5" /> }, { id: "begin", label: "Begin", description: "Start with the recommended activity.", content: <p>Your study plan is ready.</p> }]} /></Card>

@@ -19,6 +19,8 @@
 | Tutor activity grids | `Reveal` + `Stagger` | Page structure remains local; shared timing prevents unrelated one-off entrance animations. |
 | Tutor / AlgDatViz primary recommendation | `SpotlightSurface` | Used only on the highest-priority action surface and disabled for coarse pointers. |
 | Tutor / AlgDatViz completion feedback | `CompletionMark` | Replaces decorative celebration with a semantic, reduced-motion-safe completion state. |
+| Tutor / AlgDatViz stat-card grids | `MetricGroup` + `Metric` | Semantic description lists with shared dividers replace repeated bordered cards. |
+| Repeated pills and all-caps labels | `Badge` variants + `Eyebrow.casing` | Counts use tabular figures; sentence-case metadata is opt-in during compatibility migration. |
 
 ## Shared guarantees
 
