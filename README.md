@@ -3,16 +3,18 @@
 Shared visual foundations for Tutor and AlgDatViz: warm paper themes, editorial typography, semantic study tones, and accessible React primitives.
 
 ```sh
-npm install github:Viljen789/study-ui#v0.1.3
+npm install github:Viljen789/study-ui#v0.2.0
 ```
 
 ```tsx
 import "@viljen789/study-ui/tokens.css";
 import "@viljen789/study-ui/style.css";
-import { Button, Card, ProgressBar } from "@viljen789/study-ui";
+import { Button, Card, ProgressBar, Reveal } from "@viljen789/study-ui";
 ```
 
 Set `data-theme="light"` or `data-theme="dark"` on the document root. Import `base.css` only when the consuming application wants the shared reset and global typography rules.
+
+The root entry includes the component and motion styles. `motion.css` is also exported separately for consumers that assemble CSS explicitly. Motion primitives (`Reveal`, `Stagger`, `AnimatedNumber`, `CompletionMark`, `ProgressTransition`, `Stepper`, and `SpotlightSurface`) are dependency-free and automatically honor `prefers-reduced-motion`.
 
 ## Boundaries
 

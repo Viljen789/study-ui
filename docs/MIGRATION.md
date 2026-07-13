@@ -14,6 +14,11 @@
 | AlgDatViz `Input` | `Field` target | Remains local in v0.1 because its size/adornment CSS contract is still used heavily. |
 | AlgDatViz `Tabs` | `Tabs` target | Remains local in v0.1 to preserve its animated multi-panel track; keyboard behavior matches the shared contract. |
 | AlgDatViz `OverlaySheet` | `Sheet` | Product wrapper may retain Framer Motion; focus and dismissal behavior must match the shared contract. |
+| Tutor daily goal values | `AnimatedNumber` + `ProgressTransition` | Counts animate only when values change; completion remains fully legible without motion. |
+| Tutor onboarding guide | `Stepper` | Product content and navigation remain local; the shared primitive owns step state and keyboard-accessible controls. |
+| Tutor activity grids | `Reveal` + `Stagger` | Page structure remains local; shared timing prevents unrelated one-off entrance animations. |
+| Tutor / AlgDatViz primary recommendation | `SpotlightSurface` | Used only on the highest-priority action surface and disabled for coarse pointers. |
+| Tutor / AlgDatViz completion feedback | `CompletionMark` | Replaces decorative celebration with a semantic, reduced-motion-safe completion state. |
 
 ## Shared guarantees
 
@@ -22,6 +27,7 @@
 - Sheets trap focus, close on Escape/backdrop, lock background scrolling, and restore focus.
 - Tabs implement roving focus with arrows, Home, and End and skip disabled tabs.
 - Motion respects `prefers-reduced-motion`.
+- Shared motion animates only opacity and transforms; pointer spotlights are omitted on touch-first input.
 - Small semantic text uses the AA-safe `*-ink` token rather than the raw fill color.
 
 ## Product-owned surfaces

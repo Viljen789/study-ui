@@ -6,7 +6,8 @@
   "files": [
     "dist",
     "src/tokens.css",
-    "src/base.css"
+    "src/base.css",
+    "src/motion.css"
   ],
   "main": "./dist/study-ui.js",
   "module": "./dist/study-ui.js",
@@ -18,7 +19,8 @@
     },
     "./style.css": "./dist/study-ui.css",
     "./tokens.css": "./src/tokens.css",
-    "./base.css": "./src/base.css"
+    "./base.css": "./src/base.css",
+    "./motion.css": "./src/motion.css"
   },
   "scripts": {
     "dev": "vite",
