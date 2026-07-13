@@ -10,8 +10,9 @@
 | Tutor `EmptyState` | `EmptyState` | Adapter instantiates the caller-provided icon component. |
 | AlgDatViz `Button` | `Button` | Local wrapper preserves `variant`, `size`, and loading props. |
 | AlgDatViz `Card` / `Surface` | `Card` / `Surface` | Local wrappers retain accent and elevation props. |
-| AlgDatViz `Badge` / `Eyebrow` / `Input` | matching shared primitive | Local wrappers preserve existing import paths and icon conventions. |
-| AlgDatViz `Tabs` | `Tabs` | Adapter converts index-based tabs to stable generated ids. |
+| AlgDatViz `Badge` / `Eyebrow` | matching shared primitive | Local wrappers preserve existing import paths and tone conventions. |
+| AlgDatViz `Input` | `Field` target | Remains local in v0.1 because its size/adornment CSS contract is still used heavily. |
+| AlgDatViz `Tabs` | `Tabs` target | Remains local in v0.1 to preserve its animated multi-panel track; keyboard behavior matches the shared contract. |
 | AlgDatViz `OverlaySheet` | `Sheet` | Product wrapper may retain Framer Motion; focus and dismissal behavior must match the shared contract. |
 
 ## Shared guarantees

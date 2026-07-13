@@ -15,7 +15,7 @@
   --sui-border-subtle: 36 16% 92%;
   --sui-text-primary: 30 10% 11%;
   --sui-text-secondary: 32 8% 36%;
-  --sui-text-muted: 34 7% 48%;
+  --sui-text-muted: 34 7% 43%;
   --sui-text-dim: 34 7% 62%;
   --sui-brand: 245 72% 56%;
   --sui-brand-ink: 245 70% 43%;
@@ -94,7 +94,7 @@
   --sui-shadow-1: 0 1px 2px hsl(var(--sui-shadow-color) / 0.06);
   --sui-shadow-2: 0 2px 4px hsl(var(--sui-shadow-color) / 0.06), 0 10px 28px hsl(var(--sui-shadow-color) / 0.08);
   --sui-shadow-3: 0 8px 18px hsl(var(--sui-shadow-color) / 0.08), 0 28px 64px hsl(var(--sui-shadow-color) / 0.12);
-  --sui-shadow-focus: 0 0 0 3px hsl(var(--sui-brand) / 0.3);
+  --sui-shadow-focus: 0 0 0 3px hsl(var(--sui-brand) / 0.55);
   --sui-shadow-lamp: 0 24px 80px -36px hsl(var(--sui-brand) / 0.22);
 
   --sui-ease-quiet: cubic-bezier(0.22, 1, 0.36, 1);
