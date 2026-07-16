@@ -17,14 +17,24 @@
   --sui-text-secondary: 32 8% 36%;
   --sui-text-muted: 34 7% 43%;
   --sui-text-dim: 34 7% 62%;
-  --sui-brand: 245 72% 56%;
-  --sui-brand-ink: 245 70% 43%;
+  /* Neutral ink is the suite identity. Product and subject palettes may retone
+     it, but the shared package never falls back to the generic purple/blue
+     product accent that makes unrelated interfaces look interchangeable. */
+  --sui-brand: 158 30% 28%;
+  --sui-brand-ink: 158 36% 22%;
   --sui-review: 32 84% 42%;
   --sui-review-ink: 32 90% 34%;
   --sui-success: 151 55% 34%;
   --sui-warning: 38 85% 42%;
   --sui-error: 2 68% 48%;
   --sui-info: 205 72% 43%;
+  /* Colour is syntax, not decoration. These five roles are the only learning
+     states shared surfaces should encode with colour. */
+  --sui-learning-new: 202 16% 42%;
+  --sui-learning-active: 158 30% 28%;
+  --sui-learning-due: 32 84% 42%;
+  --sui-learning-misconception: 2 68% 48%;
+  --sui-learning-mastered: 151 55% 34%;
 
   --sui-color-bg-app: hsl(var(--sui-bg-app));
   --sui-color-bg-sunken: hsl(var(--sui-bg-sunken));
@@ -49,6 +59,11 @@
   --sui-color-warning: hsl(var(--sui-warning));
   --sui-color-error: hsl(var(--sui-error));
   --sui-color-info: hsl(var(--sui-info));
+  /* Interaction roles are semantic on purpose: product palettes can retone a
+     hover without each button, navigation row, and selectable card inventing
+     its own translucent fill. */
+  --sui-color-interactive-hover: var(--sui-color-surface-hover);
+  --sui-color-interactive-active: var(--sui-color-surface-2);
   --sui-color-on-accent: hsl(0 0% 100%);
   --sui-brand-wash: hsl(var(--sui-brand) / 0.1);
   --sui-review-wash: hsl(var(--sui-review) / 0.1);
@@ -56,7 +71,9 @@
   --sui-error-wash: hsl(var(--sui-error) / 0.1);
 
   --sui-font-display: "Newsreader", Georgia, "Times New Roman", serif;
-  --sui-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --sui-font-sans:
+    "Cabinet Grotesk", "Geist", "Avenir Next", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
   --sui-font-mono: "JetBrains Mono", "Roboto Mono", ui-monospace, monospace;
   --sui-font-display-xl: clamp(2.25rem, 1.5rem + 3.3vw, 3.5rem);
   --sui-font-display-lg: clamp(1.875rem, 1.4rem + 2vw, 2.5rem);
@@ -84,18 +101,28 @@
   --sui-space-2xl: 2.75rem;
   --sui-space-3xl: 4.5rem;
 
-  --sui-radius-sm: 0.375rem;
-  --sui-radius-md: 0.625rem;
-  --sui-radius-lg: 0.875rem;
-  --sui-radius-xl: 1.25rem;
+  --sui-radius-sm: 0.25rem;
+  --sui-radius-md: 0.4rem;
+  --sui-radius-lg: 0.625rem;
+  --sui-radius-xl: 0.8rem;
   --sui-radius-pill: 999px;
 
   --sui-shadow-color: 30 20% 10%;
   --sui-shadow-1: 0 1px 2px hsl(var(--sui-shadow-color) / 0.06);
-  --sui-shadow-2: 0 2px 4px hsl(var(--sui-shadow-color) / 0.06), 0 10px 28px hsl(var(--sui-shadow-color) / 0.08);
-  --sui-shadow-3: 0 8px 18px hsl(var(--sui-shadow-color) / 0.08), 0 28px 64px hsl(var(--sui-shadow-color) / 0.12);
+  --sui-shadow-2:
+    0 1px 2px hsl(var(--sui-shadow-color) / 0.05),
+    0 8px 22px -12px hsl(var(--sui-shadow-color) / 0.16);
+  --sui-shadow-3:
+    0 2px 4px hsl(var(--sui-shadow-color) / 0.06),
+    0 24px 54px -24px hsl(var(--sui-shadow-color) / 0.22);
   --sui-shadow-focus: 0 0 0 3px hsl(var(--sui-brand) / 0.55);
   --sui-shadow-lamp: 0 24px 80px -36px hsl(var(--sui-brand) / 0.22);
+  /* Actions are flat at rest. Hover grows a hard shadow; selected controls
+     retain a slightly smaller version, matching the decision-desk behaviour. */
+  --sui-shadow-action-rest: none;
+  --sui-shadow-action-selected: 4px 4px 0 hsl(var(--sui-border-strong));
+  --sui-shadow-action-hover: 5px 5px 0 hsl(var(--sui-border-strong));
+  --sui-shadow-action-pressed: 1px 1px 0 hsl(var(--sui-border-strong));
 
   --sui-ease-quiet: cubic-bezier(0.22, 1, 0.36, 1);
   --sui-ease-step: cubic-bezier(0.16, 1, 0.3, 1);
@@ -106,6 +133,9 @@
   --sui-touch-target: 2.75rem;
   --sui-page-max: 80rem;
   --sui-reading-max: 46rem;
+  --sui-margin-max: 14rem;
+  --sui-paper-rule: 1px solid var(--sui-color-border);
+  --sui-paper-rule-strong: 2px solid var(--sui-color-text-primary);
   --sui-z-nav: 20;
   --sui-z-overlay: 50;
   --sui-z-toast: 60;
@@ -128,15 +158,20 @@
   --sui-text-secondary: 36 14% 74%;
   --sui-text-muted: 36 10% 60%;
   --sui-text-dim: 36 10% 48%;
-  --sui-brand: 245 72% 68%;
-  --sui-brand-ink: 245 72% 80%;
+  --sui-brand: 158 18% 68%;
+  --sui-brand-ink: 158 22% 80%;
   --sui-review: 32 90% 58%;
   --sui-review-ink: 32 90% 70%;
   --sui-success: 151 58% 56%;
   --sui-warning: 38 92% 60%;
   --sui-error: 2 78% 66%;
   --sui-info: 196 85% 64%;
-  --sui-color-on-accent: hsl(245 40% 8%);
+  --sui-learning-new: 202 18% 66%;
+  --sui-learning-active: 158 18% 68%;
+  --sui-learning-due: 32 90% 58%;
+  --sui-learning-misconception: 2 78% 66%;
+  --sui-learning-mastered: 151 58% 56%;
+  --sui-color-on-accent: hsl(158 28% 8%);
   --sui-shadow-color: 240 50% 2%;
 }
 
