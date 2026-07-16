@@ -17,6 +17,7 @@ export default defineConfig({
         "react-dom",
         "react/jsx-runtime",
         "react-dom/client",
+        "cmdk",
         "gsap",
       ],
     },

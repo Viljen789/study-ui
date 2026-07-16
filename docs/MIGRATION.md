@@ -25,12 +25,16 @@
 | AlgDatViz lesson correction flow         | `FeedbackStack`                         | LessonCheck keeps grading and retry state; shared UI owns coaching, reveal, retry, and continue presentation.                      |
 | AlgDatViz comparison cards               | `ComparisonRail`                        | Content is adapted to an aligned semantic table with horizontal overflow rather than independent cards.                            |
 | Tutor connected-note header              | `SourceNote`                            | Existing provenance and connected-concept copy moves into a compact citation treatment.                                            |
+| Tutor global library search              | `CommandMenu` + command parts           | Tutor keeps filtering, prerequisite routing, and direct-access policy; shared UI owns focus, shortcuts, and result interaction.    |
+| Tutor daily recommendation               | `LearningQueue`                         | Tutor keeps recommendation and navigation logic while the shared section owns hierarchy, learning-state signals, and action slots. |
+| Tutor review activity                    | `ActivityHeatmap`                       | Tutor keeps analytics and local-date labels; shared UI owns the accessible calendar layout and intensity presentation.             |
+| Tutor drill completion                   | `StudyOutcome`                          | Tutor keeps session copy and routes; shared UI owns the calm completion hierarchy and action placement.                            |
 
 ## Shared guarantees
 
 - Every interactive control has hover, pressed, disabled, and visible focus states.
 - Buttons meet the 44px default touch target; compact controls are opt-in.
-- Sheets trap focus, close on Escape/backdrop, lock background scrolling, and restore focus.
+- Sheets trap focus, support explicit initial focus, close on Escape/backdrop, lock background scrolling, and restore focus.
 - Tabs implement roving focus with arrows, Home, and End and skip disabled tabs.
 - Motion respects `prefers-reduced-motion`.
 - Shared motion animates only opacity and transforms; pointer spotlights are omitted on touch-first input.
@@ -38,4 +42,4 @@
 
 ## Product-owned surfaces
 
-Tutor keeps adaptive-study components, Firebase state, reading typography, and responsive navigation. AlgDatViz keeps curriculum navigation, topic hues, playback state, visualization state, and learning canvases.
+Tutor keeps adaptive-study logic, Firebase state, reading typography, and responsive navigation. AlgDatViz keeps curriculum navigation, topic hues, playback state, visualization state, and learning canvases.

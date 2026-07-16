@@ -6,18 +6,23 @@ Shared visual foundations for Tutor and AlgDatViz: warm paper themes, editorial 
 npm install github:Viljen789/study-ui#v0.3.0
 ```
 
-`v0.4.0` is prepared locally and becomes the recommended pin once its annotated
+`v0.5.0` is prepared locally and becomes the recommended pin once its annotated
 tag is pushed. Until then, the two sibling applications intentionally keep their
-`file:` references so they can exercise the release candidate without claiming
-that an unavailable remote tag exists.
+current dependency references; Tutor exercises the local release candidate while
+AlgDatViz stays on the last published revision so its remote build remains
+reproducible.
 
 ```tsx
 import "@viljen789/study-ui/tokens.css";
 import "@viljen789/study-ui/style.css";
 import {
+  ActivityHeatmap,
+  CommandMenu,
   ComparisonRail,
   FeedbackStack,
+  LearningQueue,
   SourceNote,
+  StudyOutcome,
   TraceScrubber,
 } from "@viljen789/study-ui";
 ```
@@ -34,9 +39,19 @@ The lesson-level primitives are intentionally structural rather than card-like:
 aligns alternatives as a semantic comparison table; and `SourceNote` keeps source,
 locator, and connected-concept metadata compact.
 
+The study-level patterns follow the same boundary. `CommandMenu` supplies
+keyboard, focus, and result semantics while applications retain filtering and
+routing. `LearningQueue` standardizes the hierarchy of one recommended move and
+its learning-state signals. `ActivityHeatmap` owns only the accessible calendar
+layout, not analytics. `StudyOutcome` gives sessions a consistent close while
+leaving scoring interpretation and next-step logic with each product.
+
 ## Boundaries
 
-The package owns tokens and generic interaction primitives. Routing, persistence, curriculum, mastery logic, visualizations, product navigation, and icon libraries remain in consuming applications.
+The package owns tokens, generic interaction primitives, and reusable structural
+study patterns. Routing, persistence, curriculum, mastery logic, analytics,
+domain-specific visualizations, product navigation, and icon libraries remain
+in consuming applications.
 
 ## Releasing
 

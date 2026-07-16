@@ -1,4 +1,5 @@
-import { render, screen } from "@testing-library/react";
+import { createRef } from "react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import {
@@ -257,6 +258,23 @@ describe("Sheet", () => {
     );
     await user.keyboard("{Escape}");
     expect(onClose).toHaveBeenCalledOnce();
+  });
+
+  it("honors an explicit initial focus target", async () => {
+    const inputRef = createRef<HTMLInputElement>();
+    render(
+      <Sheet
+        open
+        onClose={() => undefined}
+        title="Search"
+        initialFocusRef={inputRef}
+      >
+        <input ref={inputRef} aria-label="Query" />
+      </Sheet>,
+    );
+    await waitFor(() =>
+      expect(screen.getByRole("textbox", { name: "Query" })).toHaveFocus(),
+    );
   });
 });
 

@@ -10,6 +10,7 @@ import {
   type CSSProperties,
   type HTMLAttributes,
   type InputHTMLAttributes,
+  type RefObject,
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
@@ -1090,6 +1091,9 @@ export function Sheet({
   children,
   placement = "center",
   closeLabel = "Close",
+  initialFocusRef,
+  className,
+  bodyClassName,
 }: {
   open: boolean;
   onClose: () => void;
@@ -1098,6 +1102,9 @@ export function Sheet({
   children: ReactNode;
   placement?: "center" | "bottom" | "right";
   closeLabel?: string;
+  initialFocusRef?: RefObject<HTMLElement | null>;
+  className?: string;
+  bodyClassName?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const titleId = useId();
@@ -1107,9 +1114,14 @@ export function Sheet({
     const previous = document.activeElement as HTMLElement | null;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const timer = window.requestAnimationFrame(() =>
-      ref.current?.querySelector<HTMLElement>(focusableSelector)?.focus(),
-    );
+    const timer = window.requestAnimationFrame(() => {
+      const requested = initialFocusRef?.current;
+      if (requested && ref.current?.contains(requested)) {
+        requested.focus();
+        return;
+      }
+      ref.current?.querySelector<HTMLElement>(focusableSelector)?.focus();
+    });
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
       if (event.key !== "Tab") return;
@@ -1134,7 +1146,7 @@ export function Sheet({
       document.body.style.overflow = previousOverflow;
       previous?.focus();
     };
-  }, [open, onClose]);
+  }, [initialFocusRef, open, onClose]);
   if (!open) return null;
   return createPortal(
     <div className="sui-sheet__backdrop" onMouseDown={onClose}>
@@ -1144,7 +1156,11 @@ export function Sheet({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={description ? descriptionId : undefined}
-        className={cx("sui-sheet", `sui-sheet--${placement}`)}
+        className={cx(
+          "sui-sheet",
+          `sui-sheet--${placement}`,
+          className,
+        )}
         onMouseDown={(event) => event.stopPropagation()}
       >
         <header className="sui-sheet__header">
@@ -1167,7 +1183,7 @@ export function Sheet({
             ×
           </button>
         </header>
-        <div className="sui-sheet__body">{children}</div>
+        <div className={cx("sui-sheet__body", bodyClassName)}>{children}</div>
       </div>
     </div>,
     document.body,

@@ -33,11 +33,35 @@ import {
   Stepper,
   TraceScrubber,
 } from "./motion";
+import {
+  CommandGroup,
+  CommandItem,
+  CommandMenu,
+} from "./CommandMenu";
+import {
+  ActivityHeatmap,
+  LearningQueue,
+  StudyOutcome,
+} from "./patterns";
+
+const ACTIVITY_FIXTURE = Array.from({ length: 70 }, (_, index) => {
+  const date = new Date(2026, 0, 5 + index);
+  return {
+    date: [
+      date.getFullYear(),
+      String(date.getMonth() + 1).padStart(2, "0"),
+      String(date.getDate()).padStart(2, "0"),
+    ].join("-"),
+    value: index % 11 === 0 ? 0 : ((index * 3) % 7) + 1,
+  };
+});
 
 /** Development fixture covering every primitive and its important visual states. */
 export function FixtureGallery() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [commandOpen, setCommandOpen] = useState(false);
+  const [commandQuery, setCommandQuery] = useState("");
   const [practice, setPractice] = useState(3);
   const [depth, setDepth] = useState("standard");
   const [choice, setChoice] = useState<string | null>(null);
@@ -167,6 +191,70 @@ export function FixtureGallery() {
           <Metric label="Last 7 days" value="17" suffix="answers" />
           <Metric label="Mastered" value="7" suffix="of 12" />
         </MetricGroup>
+        <LearningQueue
+          eyebrow="Today's study plan"
+          heading="Continue where retrieval is weakest"
+          description="The queue balances overdue review with one new concept, so the next action is clear without turning the page into a dashboard."
+          signals={[
+            {
+              id: "due",
+              state: "due",
+              value: 4,
+              label: "cards due",
+            },
+            {
+              id: "misconception",
+              state: "misconception",
+              value: 1,
+              label: "misconception to revisit",
+            },
+            {
+              id: "new",
+              state: "new",
+              value: 1,
+              label: "new concept",
+            },
+          ]}
+          actions={
+            <>
+              <Button variant="primary">Start focused review</Button>
+              <Button variant="ghost">Adjust plan</Button>
+            </>
+          }
+          aside={
+            <ProgressRing value={4} max={6}>
+              <span>4/6</span>
+            </ProgressRing>
+          }
+        />
+        <Card>
+          <Eyebrow tone="brand">Study rhythm</Eyebrow>
+          <h2 style={{ margin: ".5rem 0 1rem" }}>Recent retrieval work</h2>
+          <ActivityHeatmap
+            data={ACTIVITY_FIXTURE}
+            ariaLabel="Ten weeks of study activity"
+            getDayLabel={(day) =>
+              `${day.date}: ${day.value} completed activities`
+            }
+            caption="Practice is shown as evidence, not pressure."
+          />
+        </Card>
+        <StudyOutcome
+          eyebrow="Review complete"
+          score={{ value: 5, max: 6, label: "5 of 6 retrieved" }}
+          heading="The concept is becoming durable"
+          summary="You recalled the core invariant without a hint and corrected one boundary-case misconception."
+          note="Schedule the next review in three days."
+          details={
+            <Badge tone="success">Ready to space</Badge>
+          }
+          actions={
+            <>
+              <Button variant="primary">Continue studying</Button>
+              <Button variant="ghost">Review mistakes</Button>
+            </>
+          }
+        />
         <Annotation
           tone="brand"
           label="Connection"
@@ -347,6 +435,50 @@ export function FixtureGallery() {
               { id: "locked", label: "Locked", content: null, disabled: true },
             ]}
           />
+        </Card>
+        <Card>
+          <Button onClick={() => setCommandOpen(true)}>
+            Find study material
+          </Button>
+          <CommandMenu
+            open={commandOpen}
+            onOpenChange={setCommandOpen}
+            title="Find study material"
+            description="Search concepts and study routes without losing your place."
+            query={commandQuery}
+            onQueryChange={setCommandQuery}
+            inputLabel="Search concepts and subjects"
+            resultSummary="3 suggested destinations"
+            shortcut="mod+k"
+            footer="Results preserve each product's own navigation and access rules."
+          >
+            <CommandGroup heading="Concepts">
+              <CommandItem
+                value="b-trees"
+                label="B-trees"
+                description="Continue the current learning thread"
+                meta="Concept"
+                onSelect={() => setCommandOpen(false)}
+              />
+              <CommandItem
+                value="graph-traversal"
+                label="Graph traversal"
+                description="Review breadth-first and depth-first search"
+                meta="Review"
+                onSelect={() => setCommandOpen(false)}
+              />
+            </CommandGroup>
+            <CommandGroup heading="Study routes">
+              <CommandItem
+                value="due-review"
+                label="Due review"
+                description="Four cards are ready"
+                meta="4 due"
+                tone="quiet"
+                onSelect={() => setCommandOpen(false)}
+              />
+            </CommandGroup>
+          </CommandMenu>
         </Card>
         <Card>
           <Button onClick={() => setSheetOpen(true)}>Open sheet</Button>
